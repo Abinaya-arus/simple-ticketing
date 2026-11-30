@@ -1,8 +1,6 @@
 <script setup>
 import { reactive, ref, onMounted } from "vue";
 
-
-
 import New from "./New.vue";
 
 import {
@@ -32,7 +30,7 @@ async function getTickets() {
 			'http://localhost:8000/api/resource/Support Ticket?fields=["name","title","status","category"]',
 			{
 				credentials: "include",
-			},
+			}
 		);
 
 		const data = await response.json();
@@ -51,10 +49,10 @@ async function getTickets() {
 					ticket.status === "Open"
 						? "blue"
 						: ticket.status === "Resolved"
-							? "green"
-							: ticket.status === "Waiting for reply"
-								? "orange"
-								: "red",
+						? "green"
+						: ticket.status === "Waiting for reply"
+						? "orange"
+						: "red",
 			},
 		}));
 	} catch (err) {
