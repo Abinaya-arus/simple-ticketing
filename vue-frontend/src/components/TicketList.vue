@@ -1,8 +1,6 @@
 <script setup>
 import { reactive, ref, onMounted } from "vue";
 
-
-
 import New from "./New.vue";
 
 import {
@@ -26,15 +24,13 @@ const columns = reactive([
 
 const rows = ref([]);
 
-
-
 async function getTickets() {
 	try {
 		const response = await fetch(
 			'http://localhost:8000/api/resource/Support Ticket?fields=["name","title","status","category"]',
 			{
 				credentials: "include",
-			},
+			}
 		);
 
 		const data = await response.json();
@@ -53,10 +49,10 @@ async function getTickets() {
 					ticket.status === "Open"
 						? "blue"
 						: ticket.status === "Resolved"
-							? "green"
-							: ticket.status === "Waiting for reply"
-								? "orange"
-								: "red",
+						? "green"
+						: ticket.status === "Waiting for reply"
+						? "orange"
+						: "red",
 			},
 		}));
 	} catch (err) {
@@ -99,5 +95,4 @@ onMounted(() => {
 			</ListRows>
 		</ListView>
 	</div>
-	
 </template>
